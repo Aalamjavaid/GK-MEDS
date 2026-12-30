@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghani Kashmiri Residential Hostel — Mess Menu</title>
+
+  <!-- Load Cormorant Garamond (Minimalist Editorial Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configure Tailwind with calm, eye-pleasing minimalist warm stone & organic earth tokens
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            alabaster: '#F6F4EF',
+            linen: '#FCFBF8',
+            charcoal: '#151413',
+            espresso: '#1E1C1A',
+            stonewarm: '#E8E3DA',
+            bronze: {
+              100: '#F5EBDF',
+              200: '#E7D1B7',
+              400: '#C49464',
+              500: '#A67242',
+              600: '#8A5A2F',
+              700: '#6F4622',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="relative bg-alabaster text-stone-900 dark:bg-charcoal dark:text-[#ECE8E0] font-sans antialiased h-[100dvh] overflow-hidden transition-colors duration-300 selection:bg-bronze-500 selection:text-white">
+
+  <!-- Single-Screen App Wrapper (Fits 100% Viewport Height Without Scrolling) -->
+  <div class="h-full max-w-5xl mx-auto px-3.5 sm:px-7 py-3 sm:py-5 flex flex-col gap-2.5 sm:gap-3.5 overflow-hidden">
+
+    <!-- Minimalist Editorial Top Header Bar -->
+    <header class="shrink-0 flex items-center justify-between gap-2 pb-2 sm:pb-2.5 border-b border-stone-200/90 dark:border-stone-800">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Minimalist Monogram Seal -->
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-stone-300/90 dark:border-stone-700 bg-linen dark:bg-espresso flex items-center justify-center shrink-0">
+          <span class="font-serif text-base sm:text-lg font-semibold tracking-wider text-stone-800 dark:text-[#E5D5C0] leading-none">GK</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-serif text-xl sm:text-2xl md:text-[26px] font-semibold tracking-wide text-stone-900 dark:text-[#F4F0E8] truncate leading-none">
+            Ghani Kashmiri
+          </h1>
+          <p id="live-date-label" class="mt-0.5 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-stone-500 dark:text-stone-400 font-medium truncate">
+            Loading date...
+          </p>
+        </div>
+      </div>
+
+      <!-- Minimalist Action Controls -->
+      <div class="shrink-0 flex items-center gap-1.5 sm:gap-2">
+        <!-- Back to Today Quick Button -->
+        <button
+          id="btn-jump-today"
+          type="button"
+          class="hidden items-center justify-center px-2.5 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.14em] font-semibold border border-stone-300 dark:border-stone-700 bg-linen dark:bg-espresso text-stone-700 dark:text-stone-200 hover:bg-stone-900 hover:text-linen dark:hover:bg-[#ECE8E0] dark:hover:text-charcoal transition-all active:scale-95"
+        >
+          <span>Today</span>
+        </button>
+
+        <!-- Segmented Day / Week Switcher -->
+        <div class="inline-flex p-0.5 rounded-full bg-stone-200/75 dark:bg-espresso border border-stone-300/60 dark:border-stone-800">
+          <button
+            id="tab-day-view"
+            type="button"
+            class="px-3 py-1 sm:px-3.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.12em] font-semibold transition-all bg-stone-900 text-linen dark:bg-[#ECE8E0] dark:text-charcoal shadow-sm"
+          >
+            Day
+          </button>
+          <button
+            id="tab-week-view"
+            type="button"
+            class="px-3 py-1 sm:px-3.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.12em] font-semibold transition-all text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200"
+          >
+            Week
+          </button>
+        </div>
+
+        <!-- Copy Menu Icon Button -->
+        <button
+          id="btn-copy-menu"
+          type="button"
+          aria-label="Copy selected day menu"
+          title="Copy menu"
+          class="p-2 rounded-full bg-linen dark:bg-espresso border border-stone-200/90 dark:border-stone-800 hover:border-stone-400 dark:hover:border-stone-600 text-stone-700 dark:text-stone-300 transition-all active:scale-95"
+        >
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+          </svg>
+        </button>
+
+        <!-- Theme Toggle Button (Warm Alabaster Light <-> Matte Charcoal Dark) -->
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle warm light and charcoal dark theme"
+          class="p-2 rounded-full bg-linen dark:bg-espresso border border-stone-200/90 dark:border-stone-800 hover:border-stone-400 dark:hover:border-stone-600 text-stone-700 dark:text-stone-300 transition-all active:scale-95"
+        >
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-3.5 h-3.5 sm:w-4 sm:h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-3.5 h-3.5 sm:w-4 sm:h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: SINGLE-SCREEN DAILY TILE VIEW (DEFAULT)        -->
+    <!-- ========================================================= -->
+    <main id="section-day-view" class="flex-1 min-h-0 flex flex-col gap-2.5 sm:gap-3.5">
+
+      <!-- Compact 7-Day Selector Tile Strip -->
+      <nav aria-label="Select day of week" class="shrink-0">
+        <div id="day-pills-container" class="grid grid-cols-7 gap-1.5 sm:gap-2.5">
+          <!-- Day buttons dynamically injected here -->
+        </div>
+      </nav>
+
+      <!-- Selected Day Title, Signature Chicken Pill & Daily Macros Bar -->
+      <div id="day-banner" class="shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-2xl bg-linen dark:bg-espresso border border-stone-200/90 dark:border-stone-800 transition-all">
+        <div class="flex items-center justify-between sm:justify-start gap-2 min-w-0">
+          <div class="flex items-center gap-2 min-w-0 flex-wrap">
+            <h2 id="selected-day-title" class="font-serif text-xl sm:text-2xl md:text-3xl font-semibold tracking-wide text-stone-900 dark:text-[#F4F0E8] leading-none">
+              Today
+            </h2>
+            <span id="selected-day-tag" class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.16em] border border-stone-300 dark:border-stone-700 text-stone-600 dark:text-stone-300">
+              Today
+            </span>
+            <!-- Chicken Day Badge or Quick Jump Pill -->
+            <button
+              id="chicken-status-pill"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] uppercase tracking-[0.14em] font-semibold transition-all active:scale-95"
+            >
+              <!-- Dynamically updated -->
+            </button>
+          </div>
+
+          <!-- Mobile Prev / Next Day Arrows -->
+          <div class="shrink-0 flex sm:hidden items-center gap-1">
+            <button
+              id="btn-prev-day-mobile"
+              type="button"
+              aria-label="Previous day"
+              class="p-1.5 rounded-full border border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300 active:scale-95"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+              </svg>
+            </button>
+            <button
+              id="btn-next-day-mobile"
+              type="button"
+              aria-label="Next day"
+              class="p-1.5 rounded-full border border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300 active:scale-95"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Daily Calories & Macros Strip + Desktop Arrows -->
+        <div class="flex items-center justify-between sm:justify-end gap-2 sm:gap-3 pt-1 sm:pt-0 border-t sm:border-t-0 border-stone-200/70 dark:border-stone-800">
+          <div id="daily-nutrition-summary" class="flex items-center gap-2 sm:gap-3 text-[10px] sm:text-[11px] tracking-wide">
+            <!-- Dynamically populated with Daily kcal & P/C/F -->
+          </div>
+
+          <!-- Desktop Prev / Next Day Arrows -->
+          <div class="shrink-0 hidden sm:flex items-center gap-1.5">
+            <button
+              id="btn-prev-day"
+              type="button"
+              aria-label="Previous day"
+              class="p-2 rounded-full border border-stone-200 dark:border-stone-700 hover:border-stone-400 dark:hover:border-stone-500 text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition-colors active:scale-95"
+            >
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+              </svg>
+            </button>
+            <button
+              id="btn-next-day"
+              type="button"
+              aria-label="Next day"
+              class="p-2 rounded-full border border-stone-200 dark:border-stone-700 hover:border-stone-400 dark:hover:border-stone-500 text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition-colors active:scale-95"
+            >
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Three Distinct Minimalist Meal Tiles Grid (Auto-Fits Remaining Screen Height) -->
+      <section
+        id="meal-tiles-container"
+        aria-label="Selected day meals"
+        class="flex-1 min-h-0 grid grid-cols-1 grid-rows-3 md:grid-cols-3 md:grid-rows-1 gap-2.5 sm:gap-4"
+      >
+        <!-- Meal tiles dynamically injected here -->
+      </section>
+
+      <!-- Slim Next-Day Preview Footer -->
+      <button
+        id="btn-view-tomorrow"
+        type="button"
+        class="shrink-0 w-full text-left px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-2xl bg-linen dark:bg-espresso border border-stone-200/90 dark:border-stone-800 hover:border-stone-400/80 dark:hover:border-stone-600 flex items-center justify-between gap-2 transition-all active:scale-[0.99]"
+      >
+        <div class="min-w-0 flex items-center gap-2.5">
+          <span id="tomorrow-name-label" class="shrink-0 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.15em] text-bronze-600 dark:text-bronze-400">
+            Next
+          </span>
+          <p id="tomorrow-summary-text" class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 truncate font-normal">
+            Loading preview...
+          </p>
+        </div>
+        <span class="shrink-0 text-stone-400 dark:text-stone-500 flex items-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </span>
+      </button>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: COMPACT FULL WEEK TILE GRID VIEW               -->
+    <!-- ========================================================= -->
+    <section id="section-week-view" class="hidden flex-1 min-h-0 flex-col gap-2.5">
+      <!-- Refined Search + Chicken Filter Row -->
+      <div class="shrink-0 flex items-center gap-2">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-stone-400 dark:text-stone-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <input
+            id="dish-search-input"
+            type="text"
+            placeholder="Search menu (Chicken, Rajma, Lavassa...)"
+            class="w-full pl-10 pr-8 py-2 rounded-full bg-linen dark:bg-espresso border border-stone-200 dark:border-stone-800 focus:outline-none focus:border-stone-500 dark:focus:border-stone-500 text-xs sm:text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500"
+          />
+          <button
+            id="btn-clear-search"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-stone-400 hover:text-stone-700 dark:hover:text-stone-200"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Dedicated Chicken Filter Chip -->
+        <button
+          type="button"
+          data-quick-filter="Chicken"
+          class="quick-filter-chip shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.14em] font-semibold border border-bronze-400/70 dark:border-bronze-500/60 bg-bronze-100/80 dark:bg-bronze-700/25 text-bronze-700 dark:text-bronze-200 hover:bg-bronze-600 hover:text-white dark:hover:bg-bronze-400 dark:hover:text-charcoal transition-all"
+        >
+          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
+          <span>Chicken</span>
+        </button>
+      </div>
+
+      <!-- Compact 7-Day Tile Grid -->
+      <div id="week-grid-container" class="flex-1 min-h-0 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 overflow-y-auto content-start">
+        <!-- Full week day tiles dynamically injected here -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="week-empty-state" class="hidden flex-1 flex flex-col items-center justify-center text-center p-6 rounded-2xl bg-linen dark:bg-espresso border border-stone-200 dark:border-stone-800">
+        <p class="font-serif text-lg font-semibold text-stone-800 dark:text-stone-200">No dishes matched your search.</p>
+        <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Try "Chicken", "Chai", "Dal", or clear the filter.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Custom Non-Blocking Toast Notification -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-stone-900 dark:bg-[#ECE8E0] text-linen dark:text-charcoal text-xs font-medium tracking-wide shadow-xl opacity-0 pointer-events-none translate-y-4 transition-all duration-300 flex items-center gap-2 max-w-[90vw]"
+  >
+    <svg class="w-3.5 h-3.5 text-bronze-400 dark:text-bronze-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+    </svg>
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    /**
+     * Reusable Item Nutrition Database (Calibrated to Exact Kashmiri Hostel Servings)
+     * Values are estimated averages per serving: { name, portion, kcal, p, c, f }
+     */
+    const PORTION_DB = {
+      rice: { name: 'Steamed Rice', portion: '350g cooked (300–400g)', kcal: 455, p: 9, c: 98, f: 1 },
+      butterRoti: { name: 'Kashmiri Girda + Amul Butter', portion: '70g girda + 10g sachet', kcal: 272, p: 6, c: 40, f: 10 },
+      lavassa: { name: 'Kashmiri Lavassa', portion: '1 pc (~75g)', kcal: 215, p: 6, c: 44, f: 2 },
+      boiledEgg: { name: 'Boiled Egg', portion: '1 whole egg', kcal: 75, p: 6, c: 1, f: 5 },
+      omelette: { name: 'Omelette', portion: '2 eggs', kcal: 190, p: 12, c: 1, f: 15 },
+      chai: { name: 'Chai', portion: '1 cup (~150ml)', kcal: 95, p: 3, c: 14, f: 3 },
+      liptonChai: { name: 'Lipton Chai', portion: '1 cup (~150ml)', kcal: 85, p: 2, c: 13, f: 3 },
+      chickenCurry: { name: 'Chicken Curry', portion: '1 pc (70–80g) + gravy', kcal: 210, p: 18, c: 5, f: 13 },
+      kabuliChanna: { name: 'Kabuli Channa', portion: '1 bowl (~180g)', kcal: 230, p: 10, c: 32, f: 7 },
+      blackChanna: { name: 'Black Channa', portion: '1 bowl (~180g)', kcal: 215, p: 11, c: 30, f: 6 },
+      rajmaDal: { name: 'Rajma Dal', portion: '1 bowl (~200g)', kcal: 240, p: 11, c: 34, f: 7 },
+      dahi: { name: 'Dahi', portion: '1 small bowl (~100g)', kcal: 65, p: 4, c: 5, f: 4 },
+      mixedVeggies: { name: 'Mixed Veggies', portion: '1 bowl (~180g)', kcal: 165, p: 4, c: 18, f: 9 },
+      onionPotatoes: { name: 'Onion Potatoes', portion: '1 bowl (~180g)', kcal: 195, p: 4, c: 28, f: 8 },
+      tomatoPaneerMeat: { name: 'Tomato Paneer / Meat', portion: '~75g paneer/meat + gravy', kcal: 245, p: 15, c: 8, f: 17 },
+      palakEggs: { name: 'Palak + Eggs', portion: 'Spinach gravy + 1 egg', kcal: 195, p: 10, c: 8, f: 13 },
+      mixedDal: { name: 'Yellow + Moong Dal (Mixed)', portion: '1 bowl (~200g)', kcal: 205, p: 10, c: 28, f: 6 },
+      tomatoEggs: { name: 'Tomato + Eggs', portion: 'Tomato curry + 1 egg', kcal: 185, p: 8, c: 9, f: 13 },
+      sundaySnack: { name: 'Samosa / Toast / Baegirkhani', portion: '1 serving (~80g)', kcal: 260, p: 5, c: 34, f: 12 },
+      monjihHaakh: { name: 'Monjih Haakh', portion: 'Kashmiri greens (~200g)', kcal: 155, p: 4, c: 14, f: 9 },
+    };
+
+    /**
+     * Helper to build a meal object with automatic calorie/macro summation from PORTION_DB keys.
+     */
+    function buildMeal(displayItems, portionKeys, micros, includesRice = false) {
+      const breakdown = portionKeys.map((k) => PORTION_DB[k]);
+      const totals = breakdown.reduce(
+        (acc, item) => ({
+          kcal: acc.kcal + item.kcal,
+          p: acc.p + item.p,
+          c: acc.c + item.c,
+          f: acc.f + item.f,
+        }),
+        { kcal: 0, p: 0, c: 0, f: 0 }
+      );
+      return {
+        items: displayItems,
+        includesRice,
+        breakdown,
+        kcal: totals.kcal,
+        p: totals.p,
+        c: totals.c,
+        f: totals.f,
+        micros,
+      };
+    }
+
+    // Shared standard breakfast and chicken dinner builders
+    const STD_GIRDA_EGG_BREAKFAST = () =>
+      buildMeal(
+        [
+          { name: 'Butter Roti', note: 'Girda 70g · Amul 10g' },
+          { name: 'Boiled Egg', note: '1 egg' },
+          { name: 'Chai', note: '1 cup' },
+        ],
+        ['butterRoti', 'boiledEgg', 'chai'],
+        [
+          { name: 'Vit B12', dv: '26% DV', note: 'Egg & milk' },
+          { name: 'Vitamin A', dv: '18% DV', note: 'Amul butter & yolk' },
+          { name: 'Choline', dv: '27% DV', note: 'Brain & focus' },
+          { name: 'Calcium', dv: '14% DV', note: 'Milk & egg' },
+        ],
+        false
+      );
+
+    const CHICKEN_DINNER = () =>
+      buildMeal(
+        [{ name: 'Chicken Curry', note: '1 pc · 70–80g' }],
+        ['chickenCurry', 'rice'],
+        [
+          { name: 'Vit B12', dv: '28% DV', note: 'Chicken protein' },
+          { name: 'Niacin (B3)', dv: '45% DV', note: 'Energy metabolism' },
+          { name: 'Selenium', dv: '38% DV', note: 'Chicken & rice' },
+          { name: 'Iron & Zinc', dv: '18% DV', note: 'Immunity & recovery' },
+        ],
+        true
+      );
+
+    /**
+     * Weekly Hostel Mess Menu Data
+     * Indexed by JavaScript Date.prototype.getDay() (0 = Sunday, 1 = Monday, ..., 6 = Saturday)
+     * Monday & Friday are flagged with isChickenDay: true for visual highlighting.
+     */
+    const MENU_BY_JS_DAY = {
+      1: {
+        dayIndex: 1,
+        name: 'Monday',
+        short: 'Mon',
+        isChickenDay: true,
+        breakfast: STD_GIRDA_EGG_BREAKFAST(),
+        lunch: buildMeal(
+          [{ name: 'Kabuli Channa', note: '1 bowl' }],
+          ['kabuliChanna', 'rice'],
+          [
+            { name: 'Folate (B9)', dv: '42% DV', note: 'Chickpeas & rice' },
+            { name: 'Iron', dv: '24% DV', note: 'Plant iron' },
+            { name: 'Magnesium', dv: '22% DV', note: 'Muscle function' },
+            { name: 'Manganese', dv: '55% DV', note: 'Rice & channa' },
+          ],
+          true
+        ),
+        dinner: CHICKEN_DINNER(),
+      },
+      2: {
+        dayIndex: 2,
+        name: 'Tuesday',
+        short: 'Tue',
+        isChickenDay: false,
+        breakfast: buildMeal(
+          [
+            { name: 'Lavassa', note: 'Kashmiri · 1 pc' },
+            { name: 'Omelette', note: '2 eggs' },
+            { name: 'Chai', note: '1 cup' },
+          ],
+          ['lavassa', 'omelette', 'chai'],
+          [
+            { name: 'Vit B12', dv: '46% DV', note: '2-egg omelette' },
+            { name: 'Choline', dv: '52% DV', note: 'Egg yolks' },
+            { name: 'Vitamin D', dv: '16% DV', note: 'Whole eggs' },
+            { name: 'Selenium', dv: '40% DV', note: 'Antioxidant' },
+          ],
+          false
+        ),
+        lunch: buildMeal(
+          [
+            { name: 'Rajma Dal', note: '1 bowl' },
+            { name: 'Dahi', note: '100g curd' },
+          ],
+          ['rajmaDal', 'dahi', 'rice'],
+          [
+            { name: 'Iron', dv: '26% DV', note: 'Kashmiri rajma' },
+            { name: 'Calcium', dv: '22% DV', note: 'Fresh dahi' },
+            { name: 'Folate (B9)', dv: '38% DV', note: 'Red kidney beans' },
+            { name: 'Potassium', dv: '20% DV', note: 'Electrolyte balance' },
+          ],
+          true
+        ),
+        dinner: buildMeal(
+          [{ name: 'Mixed Veggies', note: 'Seasonal sabzi' }],
+          ['mixedVeggies', 'rice'],
+          [
+            { name: 'Vitamin A', dv: '35% DV', note: 'Carrots & greens' },
+            { name: 'Vitamin C', dv: '28% DV', note: 'Mixed vegetables' },
+            { name: 'Potassium', dv: '18% DV', note: 'Veggies & rice' },
+            { name: 'Manganese', dv: '40% DV', note: 'Steamed rice' },
+          ],
+          true
+        ),
+      },
+      3: {
+        dayIndex: 3,
+        name: 'Wednesday',
+        short: 'Wed',
+        isChickenDay: false,
+        breakfast: STD_GIRDA_EGG_BREAKFAST(),
+        lunch: buildMeal(
+          [{ name: 'Onion Potatoes', note: 'Aloo pyaaz' }],
+          ['onionPotatoes', 'rice'],
+          [
+            { name: 'Vitamin C', dv: '26% DV', note: 'Potatoes & onions' },
+            { name: 'Vitamin B6', dv: '24% DV', note: 'Energy release' },
+            { name: 'Potassium', dv: '22% DV', note: 'Potato base' },
+            { name: 'Manganese', dv: '42% DV', note: 'Steamed rice' },
+          ],
+          true
+        ),
+        dinner: buildMeal(
+          [{ name: 'Tomato Paneer / Meat', note: '~75g · tamatar gravy' }],
+          ['tomatoPaneerMeat', 'rice'],
+          [
+            { name: 'Calcium / Iron', dv: '28% DV', note: 'Paneer or meat' },
+            { name: 'Vit B12', dv: '30% DV', note: 'Animal/dairy source' },
+            { name: 'Lycopene', dv: 'Rich', note: 'Tomato gravy' },
+            { name: 'Zinc', dv: '24% DV', note: 'Immune support' },
+          ],
+          true
+        ),
+      },
+      4: {
+        dayIndex: 4,
+        name: 'Thursday',
+        short: 'Thu',
+        isChickenDay: false,
+        breakfast: buildMeal(
+          [
+            { name: 'Black Channa', note: '1 bowl' },
+            { name: 'Chai', note: '1 cup' },
+          ],
+          ['blackChanna', 'chai'],
+          [
+            { name: 'Iron', dv: '28% DV', note: 'Kala chana' },
+            { name: 'Folate (B9)', dv: '36% DV', note: 'Legume richness' },
+            { name: 'Calcium', dv: '16% DV', note: 'Channa & milk tea' },
+            { name: 'Magnesium', dv: '20% DV', note: 'Sustained energy' },
+          ],
+          false
+        ),
+        lunch: buildMeal(
+          [{ name: 'Rajma Dal', note: '1 bowl' }],
+          ['rajmaDal', 'rice'],
+          [
+            { name: 'Iron', dv: '25% DV', note: 'Kashmiri rajma' },
+            { name: 'Folate (B9)', dv: '36% DV', note: 'Kidney beans' },
+            { name: 'Potassium', dv: '18% DV', note: 'Heart & muscles' },
+            { name: 'Manganese', dv: '48% DV', note: 'Rice & beans' },
+          ],
+          true
+        ),
+        dinner: buildMeal(
+          [{ name: 'Palak + Eggs', note: 'Spinach · 1 egg' }],
+          ['palakEggs', 'rice'],
+          [
+            { name: 'Vitamin K', dv: '140% DV', note: 'Fresh palak' },
+            { name: 'Iron', dv: '30% DV', note: 'Spinach & egg' },
+            { name: 'Vitamin A', dv: '55% DV', note: 'Leafy greens' },
+            { name: 'Vit B12', dv: '24% DV', note: 'Whole egg' },
+          ],
+          true
+        ),
+      },
+      5: {
+        dayIndex: 5,
+        name: 'Friday',
+        short: 'Fri',
+        isChickenDay: true,
+        breakfast: STD_GIRDA_EGG_BREAKFAST(),
+        lunch: buildMeal(
+          [{ name: 'Yellow + Moong Dal (Mixed)', note: '1 bowl' }],
+          ['mixedDal', 'rice'],
+          [
+            { name: 'Folate (B9)', dv: '40% DV', note: 'Mixed lentils' },
+            { name: 'Iron', dv: '20% DV', note: 'Moong & toor dal' },
+            { name: 'Magnesium', dv: '18% DV', note: 'Light digestion' },
+            { name: 'Thiamine (B1)', dv: '24% DV', note: 'Dal & rice' },
+          ],
+          true
+        ),
+        dinner: CHICKEN_DINNER(),
+      },
+      6: {
+        dayIndex: 6,
+        name: 'Saturday',
+        short: 'Sat',
+        isChickenDay: false,
+        breakfast: buildMeal(
+          [
+            { name: 'Kabuli Channa', note: '1 bowl' },
+            { name: 'Lavassa', note: 'Kashmiri · 1 pc' },
+            { name: 'Chai', note: '1 cup' },
+          ],
+          ['kabuliChanna', 'lavassa', 'chai'],
+          [
+            { name: 'Folate (B9)', dv: '38% DV', note: 'Chickpeas' },
+            { name: 'Iron', dv: '22% DV', note: 'Kabuli channa' },
+            { name: 'Calcium', dv: '16% DV', note: 'Channa & chai' },
+            { name: 'Zinc', dv: '16% DV', note: 'Legume minerals' },
+          ],
+          false
+        ),
+        lunch: buildMeal(
+          [{ name: 'Tomato + Eggs', note: 'Tamatar · 1 egg' }],
+          ['tomatoEggs', 'rice'],
+          [
+            { name: 'Vitamin C', dv: '24% DV', note: 'Fresh tomatoes' },
+            { name: 'Vit B12', dv: '24% DV', note: '1 whole egg' },
+            { name: 'Lycopene', dv: 'Rich', note: 'Cooked tomato' },
+            { name: 'Selenium', dv: '32% DV', note: 'Egg & rice' },
+          ],
+          true
+        ),
+        dinner: buildMeal(
+          [{ name: 'Mixed Veggies', note: 'Seasonal sabzi' }],
+          ['mixedVeggies', 'rice'],
+          [
+            { name: 'Vitamin A', dv: '35% DV', note: 'Carrots & greens' },
+            { name: 'Vitamin C', dv: '28% DV', note: 'Mixed vegetables' },
+            { name: 'Potassium', dv: '18% DV', note: 'Veggies & rice' },
+            { name: 'Manganese', dv: '40% DV', note: 'Steamed rice' },
+          ],
+          true
+        ),
+      },
+      0: {
+        dayIndex: 0,
+        name: 'Sunday',
+        short: 'Sun',
+        isChickenDay: false,
+        breakfast: buildMeal(
+          [
+            { name: 'Lipton Chai', note: '1 cup' },
+            { name: 'Samosa / Toast / Baegirkhani', note: '1 serving' },
+          ],
+          ['liptonChai', 'sundaySnack'],
+          [
+            { name: 'Calcium', dv: '12% DV', note: 'Milk tea' },
+            { name: 'Thiamine (B1)', dv: '15% DV', note: 'Wheat bakery' },
+            { name: 'Polyphenols', dv: 'Moderate', note: 'Lipton tea' },
+            { name: 'Iron', dv: '10% DV', note: 'Enriched flour' },
+          ],
+          false
+        ),
+        lunch: buildMeal(
+          [{ name: 'Monjih Haakh', note: 'Kashmiri greens' }],
+          ['monjihHaakh', 'rice'],
+          [
+            { name: 'Vitamin C', dv: '65% DV', note: 'Kohlrabi greens' },
+            { name: 'Vitamin K', dv: '120% DV', note: 'Kashmiri haakh' },
+            { name: 'Calcium', dv: '20% DV', note: 'Leafy brassica' },
+            { name: 'Iron', dv: '18% DV', note: 'Green leaves' },
+          ],
+          true
+        ),
+        dinner: buildMeal(
+          [
+            { name: 'Rajma Dal', note: '1 bowl' },
+            { name: 'Dahi', note: '100g curd' },
+          ],
+          ['rajmaDal', 'dahi', 'rice'],
+          [
+            { name: 'Iron', dv: '26% DV', note: 'Kashmiri rajma' },
+            { name: 'Calcium', dv: '22% DV', note: 'Fresh dahi' },
+            { name: 'Folate (B9)', dv: '38% DV', note: 'Red kidney beans' },
+            { name: 'Potassium', dv: '20% DV', note: 'Electrolyte balance' },
+          ],
+          true
+        ),
+      },
+    };
+
+    // Display order starting from Monday through Sunday
+    const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
+
+    // Minimalist 4-point star crest SVG used to mark Signature Chicken Days
+    const STAR_CREST_SVG = `<svg class="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>`;
+
+    // Calm, eye-pleasing minimalist organic palettes — one distinct tone per meal tile (zero blue)
+    const MEAL_CONFIG = [
+      {
+        key: 'breakfast',
+        label: 'Breakfast',
+        timeWindow: 'Morning Service',
+        iconSvg: `<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 2v3m4-3v3m4-3v3"></path>
+        </svg>`,
+        // Warm Oat & Soft Sand
+        theme: {
+          surface: 'bg-[#FBF7EE] dark:bg-[#221F1A] border-[#E7DEC9] dark:border-[#393328] hover:border-[#D3C29F] dark:hover:border-[#534938]',
+          activeRing: 'ring-1 ring-[#B48C4E]/45 dark:ring-[#D1B07C]/45 shadow-md shadow-stone-900/5',
+          topBar: 'bg-[#D6B882]/80 dark:bg-[#B89862]/60',
+          iconWrap: 'border-[#E2D3B5] dark:border-[#473E30] text-[#8A6732] dark:text-[#D5B582] bg-[#F4EAD5] dark:bg-[#2C271F]',
+          labelColor: 'text-[#82602D] dark:text-[#D5B582]',
+          divider: 'border-[#ECE3CF] dark:border-[#332D23]',
+          bullet: 'bg-[#B99457] dark:bg-[#CFAF7A]',
+          kcalPill: 'bg-[#F3E9D4] dark:bg-[#2E281F] text-[#7A5928] dark:text-[#DFC59A] border-[#E3D4B6] dark:border-[#494030]',
+          liveBadge: 'bg-[#8A6732] dark:bg-[#D5B582] text-[#FBF7EE] dark:text-[#1C1812]',
+          liveDot: 'bg-[#FBF7EE] dark:bg-[#1C1812]',
+          proteinHighlight: 'text-[#82602D] dark:text-[#D5B582]',
+          hoverMicro: 'group-hover:text-[#82602D] dark:group-hover:text-[#D5B582]',
+        },
+      },
+      {
+        key: 'lunch',
+        label: 'Lunch',
+        timeWindow: 'Midday Service',
+        iconSvg: `<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+        </svg>`,
+        // Soft Sage & Botanical Mist
+        theme: {
+          surface: 'bg-[#F3F7F2] dark:bg-[#1A211C] border-[#D7E3D5] dark:border-[#2C3930] hover:border-[#B8CCB5] dark:hover:border-[#415346]',
+          activeRing: 'ring-1 ring-[#5A7A61]/45 dark:ring-[#8FB096]/45 shadow-md shadow-stone-900/5',
+          topBar: 'bg-[#8FAA92]/80 dark:bg-[#739379]/60',
+          iconWrap: 'border-[#C9DAC7] dark:border-[#36473B] text-[#45634C] dark:text-[#98B89E] bg-[#E5EFE4] dark:bg-[#222C25]',
+          labelColor: 'text-[#425E48] dark:text-[#98B89E]',
+          divider: 'border-[#DFE9DD] dark:border-[#29352C]',
+          bullet: 'bg-[#6A8C70] dark:bg-[#8FB096]',
+          kcalPill: 'bg-[#E5EFE4] dark:bg-[#222C25] text-[#3B5641] dark:text-[#B1CBB6] border-[#CADBC8] dark:border-[#37483C]',
+          liveBadge: 'bg-[#45634C] dark:bg-[#98B89E] text-[#F3F7F2] dark:text-[#151D17]',
+          liveDot: 'bg-[#F3F7F2] dark:bg-[#151D17]',
+          proteinHighlight: 'text-[#425E48] dark:text-[#98B89E]',
+          hoverMicro: 'group-hover:text-[#425E48] dark:group-hover:text-[#98B89E]',
+        },
+      },
+      {
+        key: 'dinner',
+        label: 'Dinner',
+        timeWindow: 'Evening Service',
+        iconSvg: `<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+        </svg>`,
+        // Warm Clay & Soft Taupe
+        theme: {
+          surface: 'bg-[#F7F3F0] dark:bg-[#221D1C] border-[#E4D9D2] dark:border-[#3A312F] hover:border-[#CDBBB1] dark:hover:border-[#534643]',
+          activeRing: 'ring-1 ring-[#8C6457]/45 dark:ring-[#C49E92]/45 shadow-md shadow-stone-900/5',
+          topBar: 'bg-[#B9968A]/80 dark:bg-[#9D796E]/60',
+          iconWrap: 'border-[#DFCEC5] dark:border-[#493D3A] text-[#7A5448] dark:text-[#CCA69A] bg-[#EFE5DF] dark:bg-[#2C2523]',
+          labelColor: 'text-[#734E42] dark:text-[#CCA69A]',
+          divider: 'border-[#EAE0DA] dark:border-[#322A28]',
+          bullet: 'bg-[#9C7366] dark:bg-[#C29C90]',
+          kcalPill: 'bg-[#EFE5DF] dark:bg-[#2C2523] text-[#6B473C] dark:text-[#DBB9AE] border-[#DECFC6] dark:border-[#483C39]',
+          liveBadge: 'bg-[#7A5448] dark:bg-[#CCA69A] text-[#F7F3F0] dark:text-[#1C1716]',
+          liveDot: 'bg-[#F7F3F0] dark:bg-[#1C1716]',
+          proteinHighlight: 'text-[#734E42] dark:text-[#CCA69A]',
+          hoverMicro: 'group-hover:text-[#734E42] dark:group-hover:text-[#CCA69A]',
+        },
+      },
+    ];
+
+    // Refined Warm Terracotta & Brushed Bronze palette reserved for Signature Chicken Dinner (Mon & Fri)
+    const CHICKEN_DINNER_THEME = {
+      surface: 'bg-[#FAF1E6] dark:bg-[#291F18] border-[#D9B087] dark:border-[#6B4C32] hover:border-[#C29161] dark:hover:border-[#8C6543] shadow-md shadow-stone-900/5 dark:shadow-black/30',
+      activeRing: 'ring-1 ring-[#A67242]/60 dark:ring-[#D1A070]/60',
+      topBar: 'bg-[#B87A43] dark:bg-[#C98E57]',
+      iconWrap: 'border-[#D7AE84] dark:border-[#6E4F35] text-[#8A5424] dark:text-[#E2B484] bg-[#F2DFCA] dark:bg-[#38291D]',
+      labelColor: 'text-[#844F21] dark:text-[#E2B484]',
+      divider: 'border-[#EAD6BF] dark:border-[#443325]',
+      bullet: 'bg-[#B47239] dark:bg-[#D9A36E]',
+      kcalPill: 'bg-[#F2DFCA] dark:bg-[#3A2A1E] text-[#7D4A1E] dark:text-[#EBC49B] border-[#DAB38B] dark:border-[#6B4D33]',
+      liveBadge: 'bg-[#8A5424] dark:bg-[#DDA975] text-[#FAF1E6] dark:text-[#1F1711]',
+      liveDot: 'bg-[#FAF1E6] dark:bg-[#1F1711]',
+      proteinHighlight: 'text-[#844F21] dark:text-[#E2B484]',
+      hoverMicro: 'group-hover:text-[#844F21] dark:group-hover:text-[#E2B484]',
+    };
+
+    // Application State
+    const now = new Date();
+    const state = {
+      todayJsDay: now.getDay(),
+      selectedJsDay: now.getDay(),
+      activeView: 'day', // 'day' | 'week'
+      searchQuery: '',
+      toastTimeout: null,
+    };
+
+    /**
+     * Escapes HTML special characters to prevent injection when highlighting search matches.
+     */
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    /**
+     * Highlights matching search query substrings in dish names.
+     */
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      if (!query.trim()) return safe;
+      const escapedQuery = query.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedQuery})`, 'gi');
+      return safe.replace(
+        regex,
+        '<mark class="bg-bronze-200/80 dark:bg-bronze-600/45 text-stone-900 dark:text-bronze-100 rounded px-1 font-medium">$1</mark>'
+      );
+    }
+
+    /**
+     * Determines the live status of a meal on today's schedule based on the current hour.
+     */
+    function getMealLiveStatus(mealKey) {
+      if (state.selectedJsDay !== state.todayJsDay) {
+        return { isCurrent: false, statusLabel: null, isPast: false };
+      }
+
+      const currentTime = new Date();
+      const hourDecimal = currentTime.getHours() + currentTime.getMinutes() / 60;
+
+      if (mealKey === 'breakfast') {
+        if (hourDecimal < 7) return { isCurrent: true, statusLabel: 'Up Next', isPast: false };
+        if (hourDecimal < 10.5) return { isCurrent: true, statusLabel: 'Now', isPast: false };
+        return { isCurrent: false, statusLabel: 'Done', isPast: true };
+      }
+
+      if (mealKey === 'lunch') {
+        if (hourDecimal < 10.5) return { isCurrent: false, statusLabel: null, isPast: false };
+        if (hourDecimal < 12.5) return { isCurrent: true, statusLabel: 'Up Next', isPast: false };
+        if (hourDecimal < 15.5) return { isCurrent: true, statusLabel: 'Now', isPast: false };
+        return { isCurrent: false, statusLabel: 'Done', isPast: true };
+      }
+
+      if (mealKey === 'dinner') {
+        if (hourDecimal < 15.5) return { isCurrent: false, statusLabel: null, isPast: false };
+        if (hourDecimal < 19.5) return { isCurrent: true, statusLabel: 'Up Next', isPast: false };
+        if (hourDecimal < 22.5) return { isCurrent: true, statusLabel: 'Now', isPast: false };
+        return { isCurrent: false, statusLabel: 'Done', isPast: true };
+      }
+
+      return { isCurrent: false, statusLabel: null, isPast: false };
+    }
+
+    /**
+     * Formats and updates the live date label in the header.
+     */
+    function updateLiveDateHeader() {
+      const dateEl = document.getElementById('live-date-label');
+      const current = new Date();
+      dateEl.textContent = current.toLocaleDateString(undefined, {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+      });
+    }
+
+    /**
+     * Computes the next upcoming Chicken Day (Monday or Friday) from a given JS day index.
+     */
+    function getNextChickenDay(fromJsDay) {
+      for (let offset = 1; offset <= 7; offset++) {
+        const candidate = (fromJsDay + offset) % 7;
+        if (MENU_BY_JS_DAY[candidate].isChickenDay) {
+          return {
+            dayIndex: candidate,
+            daysAway: offset,
+            dayData: MENU_BY_JS_DAY[candidate],
+          };
+        }
+      }
+      return { dayIndex: 1, daysAway: 1, dayData: MENU_BY_JS_DAY[1] };
+    }
+
+    /**
+     * Calculates combined daily Calories, Protein, Carbs, and Fats for a given day object.
+     */
+    function getDailyTotals(dayData) {
+      const meals = [dayData.breakfast, dayData.lunch, dayData.dinner];
+      return meals.reduce(
+        (acc, m) => ({
+          kcal: acc.kcal + m.kcal,
+          p: acc.p + m.p,
+          c: acc.c + m.c,
+          f: acc.f + m.f,
+        }),
+        { kcal: 0, p: 0, c: 0, f: 0 }
+      );
+    }
+
+    /**
+     * Renders the compact 7-day selector tile strip with warm bronze highlights for Chicken Days.
+     */
+    function renderDayPills() {
+      const container = document.getElementById('day-pills-container');
+      container.innerHTML = '';
+
+      WEEK_ORDER.forEach((jsDay) => {
+        const dayData = MENU_BY_JS_DAY[jsDay];
+        const isSelected = jsDay === state.selectedJsDay;
+        const isToday = jsDay === state.todayJsDay;
+        const isChicken = dayData.isChickenDay;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+
+        const baseClasses =
+          'relative flex flex-col items-center justify-center py-2 sm:py-2.5 px-1 rounded-xl sm:rounded-2xl border transition-all duration-200 active:scale-95';
+
+        let stateClasses = '';
+        if (isSelected && isChicken) {
+          stateClasses =
+            'bg-bronze-600 dark:bg-bronze-400 border-bronze-600 dark:border-bronze-400 text-linen dark:text-charcoal shadow-sm';
+        } else if (isSelected) {
+          stateClasses =
+            'bg-stone-900 dark:bg-[#ECE8E0] border-stone-900 dark:border-[#ECE8E0] text-linen dark:text-charcoal shadow-sm';
+        } else if (isChicken) {
+          stateClasses =
+            'bg-[#FAF1E6] dark:bg-[#291F18] border-[#DFBC96] dark:border-[#6B4C32] text-bronze-700 dark:text-bronze-200 hover:border-bronze-500 dark:hover:border-bronze-400';
+        } else {
+          stateClasses =
+            'bg-linen dark:bg-espresso border-stone-200/90 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:border-stone-400 dark:hover:border-stone-600 hover:text-stone-900 dark:hover:text-stone-200';
+        }
+
+        // Sub-indicator beneath day abbreviation
+        let subIndicator = '';
+        if (isChicken) {
+          subIndicator = `<span class="mt-1 flex items-center justify-center ${
+            isSelected ? 'text-linen dark:text-charcoal' : 'text-bronze-600 dark:text-bronze-400'
+          }" title="Chicken Day">${STAR_CREST_SVG}</span>`;
+        } else if (isToday) {
+          subIndicator = `<span class="mt-1 text-[8px] sm:text-[9px] font-semibold uppercase tracking-[0.14em] leading-none ${
+            isSelected ? 'text-stone-300 dark:text-stone-600' : 'text-bronze-600 dark:text-bronze-400'
+          }">Now</span>`;
+        } else {
+          subIndicator = `<span class="mt-1.5 w-1 h-1 rounded-full ${
+            isSelected ? 'bg-stone-500 dark:bg-stone-400' : 'bg-transparent'
+          }"></span>`;
+        }
+
+        // Corner dot if Today is also a Chicken Day
+        const todayDot =
+          isToday && isChicken
+            ? `<span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full ${
+                isSelected ? 'bg-linen dark:bg-charcoal' : 'bg-bronze-600 dark:bg-bronze-400'
+              }" title="Today"></span>`
+            : '';
+
+        btn.className = `${baseClasses} ${stateClasses}`;
+        btn.innerHTML = `
+          ${todayDot}
+          <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.1em] leading-none">${dayData.short}</span>
+          ${subIndicator}
+        `;
+
+        btn.addEventListener('click', () => {
+          state.selectedJsDay = jsDay;
+          renderDailyView();
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    /**
+     * Renders the Single-Screen Daily View with calm, minimalist organic meal tiles.
+     */
+    function renderDailyView() {
+      renderDayPills();
+
+      const dayData = MENU_BY_JS_DAY[state.selectedJsDay];
+      const isToday = state.selectedJsDay === state.todayJsDay;
+      const tomorrowJsDay = (state.todayJsDay + 1) % 7;
+      const isTomorrow = state.selectedJsDay === tomorrowJsDay;
+      const isChickenDay = dayData.isChickenDay;
+
+      // Update Day Banner Styling & Labels
+      const dayBanner = document.getElementById('day-banner');
+      dayBanner.className = isChickenDay
+        ? 'shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-2xl bg-[#FAF1E6] dark:bg-[#261E18] border border-[#DFBC96] dark:border-[#634730] transition-all'
+        : 'shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-2xl bg-linen dark:bg-espresso border border-stone-200/90 dark:border-stone-800 transition-all';
+
+      document.getElementById('selected-day-title').textContent = dayData.name;
+
+      // Update Minimal Daily Approx Calories in Banner
+      const totals = getDailyTotals(dayData);
+      document.getElementById('daily-nutrition-summary').innerHTML = `
+        <span class="font-semibold text-bronze-700 dark:text-bronze-400">~${totals.kcal.toLocaleString()} kcal</span>
+      `;
+
+      // Update Today / Tomorrow tag & Jump-to-Today header button
+      const tagEl = document.getElementById('selected-day-tag');
+      const jumpTodayBtn = document.getElementById('btn-jump-today');
+
+      if (isToday) {
+        tagEl.textContent = 'Today';
+        tagEl.classList.remove('hidden');
+        jumpTodayBtn.classList.add('hidden');
+        jumpTodayBtn.classList.remove('inline-flex');
+      } else if (isTomorrow) {
+        tagEl.textContent = 'Tomorrow';
+        tagEl.classList.remove('hidden');
+        jumpTodayBtn.classList.remove('hidden');
+        jumpTodayBtn.classList.add('inline-flex');
+      } else {
+        tagEl.classList.add('hidden');
+        jumpTodayBtn.classList.remove('hidden');
+        jumpTodayBtn.classList.add('inline-flex');
+      }
+
+      // Chicken Status Pill (Warm bronze badge on Mon/Fri, or quick-jump pill on other days)
+      const chickenPill = document.getElementById('chicken-status-pill');
+      if (isChickenDay) {
+        chickenPill.className =
+          'inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[9px] sm:text-[10px] uppercase tracking-[0.14em] font-semibold bg-bronze-600 dark:bg-bronze-400 text-linen dark:text-charcoal cursor-default';
+        chickenPill.innerHTML = `${STAR_CREST_SVG}<span>Chicken Day</span>`;
+        chickenPill.onclick = null;
+      } else {
+        const nextChicken = getNextChickenDay(state.selectedJsDay);
+        const awayText = nextChicken.daysAway === 1 ? 'Tomorrow' : nextChicken.dayData.short;
+        chickenPill.className =
+          'inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[9px] sm:text-[10px] uppercase tracking-[0.14em] font-semibold border border-bronze-400/60 dark:border-bronze-500/50 bg-bronze-100/70 dark:bg-bronze-700/20 text-bronze-700 dark:text-bronze-200 hover:bg-bronze-600 hover:text-linen dark:hover:bg-bronze-400 dark:hover:text-charcoal transition-all active:scale-95';
+        chickenPill.innerHTML = `${STAR_CREST_SVG}<span>Chicken · ${awayText}</span>`;
+        chickenPill.onclick = () => {
+          state.selectedJsDay = nextChicken.dayIndex;
+          renderDailyView();
+        };
+      }
+
+      // Render 3 Minimalist Flippable Meal Tiles (Clean front with approx kcal; Back shows full nutrition)
+      const tilesContainer = document.getElementById('meal-tiles-container');
+      tilesContainer.innerHTML = '';
+
+      MEAL_CONFIG.forEach((mealMeta) => {
+        const mealData = dayData[mealMeta.key];
+        const liveStatus = getMealLiveStatus(mealMeta.key);
+        const isChickenTile = isChickenDay && mealMeta.key === 'dinner';
+        const palette = isChickenTile ? CHICKEN_DINNER_THEME : mealMeta.theme;
+
+        // Outer 3D Perspective Container
+        const tile = document.createElement('article');
+        const opacityClass = liveStatus.isPast && !isChickenTile ? 'opacity-85 hover:opacity-100' : '';
+        const activeRingClass = liveStatus.isCurrent ? palette.activeRing : '';
+
+        tile.className = 'meal-flip-card group relative min-h-0 h-full cursor-pointer select-none focus:outline-none';
+        tile.style.perspective = '1200px';
+        tile.setAttribute('role', 'button');
+        tile.setAttribute('tabindex', '0');
+        tile.setAttribute('aria-pressed', 'false');
+        tile.setAttribute('aria-label', `${mealMeta.label}, approximately ${mealData.kcal} calories. Press to flip for nutrition details.`);
+
+        // Minimalist top accent hairline unique to each meal tile
+        const topBar = `<div class="absolute inset-x-0 top-0 h-[3px] ${palette.topBar}"></div>`;
+
+        // Right-side status badge (only shown when live or Special)
+        let statusTag = '';
+        if (isChickenTile) {
+          statusTag = `
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[8px] sm:text-[9px] font-semibold uppercase tracking-[0.14em] bg-bronze-600/15 dark:bg-bronze-400/20 border border-bronze-500/45 text-bronze-700 dark:text-bronze-200">
+              ${STAR_CREST_SVG}
+              <span>${liveStatus.isCurrent ? liveStatus.statusLabel : 'Special'}</span>
+            </span>
+          `;
+        } else if (liveStatus.isCurrent) {
+          statusTag = `
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[8px] sm:text-[9px] font-semibold uppercase tracking-[0.14em] ${palette.liveBadge}">
+              <span class="w-1.5 h-1.5 rounded-full ${palette.liveDot} animate-pulse"></span>
+              ${liveStatus.statusLabel}
+            </span>
+          `;
+        }
+
+        // Uncluttered dish names on the Front Face
+        const itemsHtml = mealData.items
+          .map((dishObj) => {
+            const isChickenDish = dishObj.name.toLowerCase().includes('chicken');
+            if (isChickenDish) {
+              return `
+                <li class="w-full flex items-center gap-2">
+                  <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-wide text-stone-900 dark:text-[#F5E6D3] leading-tight">
+                    ${escapeHtml(dishObj.name)}
+                  </span>
+                </li>
+              `;
+            }
+
+            return `
+              <li class="flex items-center gap-2 leading-tight">
+                <span class="w-1.5 h-1.5 rounded-full ${palette.bullet} shrink-0"></span>
+                <span class="font-serif text-lg sm:text-2xl font-semibold tracking-wide text-stone-900 dark:text-[#F4F0E8]">
+                  ${escapeHtml(dishObj.name)}
+                </span>
+              </li>
+            `;
+          })
+          .join('');
+
+        // Minimal "+ Rice" note on Lunch & Dinner front
+        const riceHtml = mealData.includesRice
+          ? `
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-stone-400/70 dark:bg-stone-500 shrink-0"></span>
+              <span class="text-xs sm:text-sm font-normal text-stone-500 dark:text-stone-400">+ Rice</span>
+            </li>
+          `
+          : '';
+
+        // Back Face: Compact Portion Breakdown Rows
+        const breakdownHtml = mealData.breakdown
+          .map(
+            (item) => `
+            <div class="flex items-baseline justify-between gap-2 text-[10px] sm:text-xs leading-snug">
+              <span class="text-stone-800 dark:text-stone-200 font-medium truncate">
+                ${escapeHtml(item.name)}
+                <span class="text-stone-500 dark:text-stone-400 font-normal">· ${escapeHtml(item.portion)}</span>
+              </span>
+              <span class="shrink-0 font-semibold ${palette.proteinHighlight}">${item.kcal}</span>
+            </div>
+          `
+          )
+          .join('');
+
+        // Back Face: Micronutrient Pills
+        const microsHtml = mealData.micros
+          .map(
+            (m) => `
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] border ${palette.kcalPill}">
+              <span class="font-medium">${escapeHtml(m.name)}</span>
+              <span class="opacity-75">${escapeHtml(m.dv)}</span>
+            </span>
+          `
+          )
+          .join('');
+
+        tile.innerHTML = `
+          <div class="flip-inner relative w-full h-full transition-transform duration-500 ease-out" data-flipped="false" style="transform-style: preserve-3d; -webkit-transform-style: preserve-3d;">
+            <!-- FRONT FACE: Minimal Meal, Dishes & Approx Calories -->
+            <div class="flip-front absolute inset-0 flex flex-col justify-between p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border overflow-hidden ${palette.surface} ${activeRingClass} ${opacityClass} transition-colors" style="backface-visibility: hidden; -webkit-backface-visibility: hidden;">
+              ${topBar}
+
+              <!-- Front Header -->
+              <div class="shrink-0 flex items-center justify-between gap-2 pb-1.5 sm:pb-2.5 border-b ${palette.divider}">
+                <div class="flex items-center gap-2 min-w-0">
+                  <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border ${palette.iconWrap} flex items-center justify-center shrink-0">
+                    ${isChickenTile ? STAR_CREST_SVG : mealMeta.iconSvg}
+                  </div>
+                  <h3 class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] ${palette.labelColor} truncate">
+                    ${mealMeta.label}
+                  </h3>
+                </div>
+                <div class="shrink-0 flex items-center gap-1.5">
+                  ${statusTag}
+                  <span class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold tracking-wide border ${palette.kcalPill}">
+                    ~${mealData.kcal} kcal
+                  </span>
+                </div>
+              </div>
+
+              <!-- Front Dishes -->
+              <ul class="flex-1 min-h-0 flex flex-wrap md:flex-col md:flex-nowrap items-center md:items-start content-center md:justify-center gap-x-4 gap-y-1 sm:gap-y-2.5 py-1.5 sm:py-2 overflow-hidden">
+                ${itemsHtml}
+                ${riceHtml}
+              </ul>
+
+              <!-- Quiet Flip Hint -->
+              <div class="shrink-0 flex items-center justify-end">
+                <span class="inline-flex items-center gap-1 text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-stone-400 dark:text-stone-500 ${palette.hoverMicro} transition-colors">
+                  <span>Nutrition</span>
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.5 9A7 7 0 0118.4 7M18.5 15A7 7 0 015.6 17"></path>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- BACK FACE: Full Macros, Portions & Micronutrients -->
+            <div class="flip-back pointer-events-none absolute inset-0 flex flex-col justify-between p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border overflow-hidden ${palette.surface} ${activeRingClass}" style="backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: rotateY(180deg);">
+              ${topBar}
+
+              <!-- Back Header -->
+              <div class="shrink-0 flex items-center justify-between gap-2 pb-1.5 sm:pb-2 border-b ${palette.divider}">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.16em] ${palette.labelColor} truncate">
+                    ${mealMeta.label}
+                  </span>
+                  <span class="text-[10px] sm:text-xs font-semibold text-stone-600 dark:text-stone-300">
+                    ~${mealData.kcal} kcal
+                  </span>
+                </div>
+                <span class="inline-flex items-center gap-1 text-[9px] uppercase tracking-[0.14em] text-stone-500 dark:text-stone-400 shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l-4-4 4-4M5 10h11a4 4 0 010 8h-1"></path>
+                  </svg>
+                </span>
+              </div>
+
+              <!-- Back Scrollable Nutrition Body -->
+              <div class="flex-1 min-h-0 flex flex-col justify-center gap-1.5 sm:gap-3 py-1.5 sm:py-2 overflow-y-auto">
+                <!-- Macro KPI Row -->
+                <div class="grid grid-cols-3 gap-1.5 text-center">
+                  <div class="py-1 sm:py-1.5 rounded-xl bg-white/60 dark:bg-black/20 border ${palette.divider}">
+                    <p class="text-xs sm:text-sm font-semibold ${palette.proteinHighlight} leading-none">${mealData.p}g</p>
+                    <p class="text-[8px] sm:text-[9px] uppercase tracking-[0.12em] text-stone-500 dark:text-stone-400 mt-0.5">Protein</p>
+                  </div>
+                  <div class="py-1 sm:py-1.5 rounded-xl bg-white/60 dark:bg-black/20 border ${palette.divider}">
+                    <p class="text-xs sm:text-sm font-semibold text-stone-800 dark:text-stone-100 leading-none">${mealData.c}g</p>
+                    <p class="text-[8px] sm:text-[9px] uppercase tracking-[0.12em] text-stone-500 dark:text-stone-400 mt-0.5">Carbs</p>
+                  </div>
+                  <div class="py-1 sm:py-1.5 rounded-xl bg-white/60 dark:bg-black/20 border ${palette.divider}">
+                    <p class="text-xs sm:text-sm font-semibold text-stone-800 dark:text-stone-100 leading-none">${mealData.f}g</p>
+                    <p class="text-[8px] sm:text-[9px] uppercase tracking-[0.12em] text-stone-500 dark:text-stone-400 mt-0.5">Fat</p>
+                  </div>
+                </div>
+
+                <!-- Portion Weights -->
+                <div class="space-y-0.5 sm:space-y-1">
+                  ${breakdownHtml}
+                </div>
+
+                <!-- Micronutrients -->
+                <div class="flex flex-wrap gap-1">
+                  ${microsHtml}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Toggle 3D flip on tap / click / keyboard Enter or Space
+        const toggleFlip = () => {
+          const inner = tile.querySelector('.flip-inner');
+          const front = tile.querySelector('.flip-front');
+          const back = tile.querySelector('.flip-back');
+          const willFlip = inner.dataset.flipped !== 'true';
+          inner.dataset.flipped = willFlip ? 'true' : 'false';
+          inner.style.transform = willFlip ? 'rotateY(180deg)' : 'rotateY(0deg)';
+          tile.setAttribute('aria-pressed', willFlip ? 'true' : 'false');
+          front.classList.toggle('pointer-events-none', willFlip);
+          back.classList.toggle('pointer-events-none', !willFlip);
+        };
+
+        tile.addEventListener('click', toggleFlip);
+        tile.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleFlip();
+          }
+        });
+
+        tilesContainer.appendChild(tile);
+      });
+
+      // Update Slim Next-Day Preview Strip (Minimal text)
+      const nextJsDay = (state.selectedJsDay + 1) % 7;
+      const nextDayData = MENU_BY_JS_DAY[nextJsDay];
+      const nextChickenMark = nextDayData.isChickenDay ? ' ✦' : '';
+      document.getElementById('tomorrow-name-label').textContent =
+        state.selectedJsDay === state.todayJsDay
+          ? `Tomorrow · ${nextDayData.short}${nextChickenMark}`
+          : `${nextDayData.short}${nextChickenMark}`;
+
+      document.getElementById('tomorrow-summary-text').textContent = `${nextDayData.breakfast.items[0].name} · ${nextDayData.lunch.items[0].name} · ${nextDayData.dinner.items[0].name}`;
+    }
+
+    /**
+     * Renders the compact 7-day Full Week Tile Grid in the warm minimalist aesthetic.
+     */
+    function renderFullWeekGrid() {
+      const container = document.getElementById('week-grid-container');
+      const emptyState = document.getElementById('week-empty-state');
+      const query = state.searchQuery.trim().toLowerCase();
+
+      container.innerHTML = '';
+      let matchCount = 0;
+
+      WEEK_ORDER.forEach((jsDay) => {
+        const dayData = MENU_BY_JS_DAY[jsDay];
+        const isToday = jsDay === state.todayJsDay;
+        const isChicken = dayData.isChickenDay;
+        const totals = getDailyTotals(dayData);
+
+        const bNames = dayData.breakfast.items.map((i) => i.name);
+        const lNames = dayData.lunch.items.map((i) => i.name);
+        const dNames = dayData.dinner.items.map((i) => i.name);
+
+        // Check if day matches search query
+        const allItemsText = [dayData.name, ...bNames, ...lNames, ...dNames, 'rice', 'girda', 'lavassa']
+          .join(' ')
+          .toLowerCase();
+
+        if (query && !allItemsText.includes(query)) {
+          return;
+        }
+
+        matchCount++;
+
+        const card = document.createElement('article');
+        let cardBorder =
+          'border-stone-200/90 dark:border-stone-800 hover:border-stone-400 dark:hover:border-stone-600 bg-linen dark:bg-espresso';
+        if (isChicken) {
+          cardBorder =
+            'border-[#DFBC96] dark:border-[#6B4C32] bg-[#FAF1E6] dark:bg-[#261E18] hover:border-bronze-500';
+        } else if (isToday) {
+          cardBorder = 'border-stone-400 dark:border-stone-600 bg-linen dark:bg-[#23211E]';
+        }
+
+        card.className = `flex flex-col justify-between p-3 sm:p-4 rounded-2xl border transition-all cursor-pointer hover:shadow-sm ${cardBorder}`;
+
+        card.innerHTML = `
+          <div>
+            <!-- Card Header -->
+            <div class="flex items-center justify-between gap-1.5 pb-2 mb-2 border-b ${
+              isChicken ? 'border-[#E9D4BC] dark:border-[#423225]' : 'border-stone-200/80 dark:border-stone-800'
+            }">
+              <h3 class="font-serif text-base sm:text-lg font-semibold tracking-wide text-stone-900 dark:text-[#F4F0E8] truncate leading-none">${dayData.name}</h3>
+              <div class="flex items-center gap-1 shrink-0">
+                ${
+                  isChicken
+                    ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-semibold uppercase tracking-[0.12em] bg-bronze-600/15 text-bronze-700 dark:text-bronze-200 border border-bronze-500/40">${STAR_CREST_SVG}Chicken</span>`
+                    : ''
+                }
+                ${
+                  isToday
+                    ? '<span class="px-1.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-semibold uppercase tracking-[0.12em] bg-stone-900 dark:bg-[#ECE8E0] text-linen dark:text-charcoal">Today</span>'
+                    : ''
+                }
+              </div>
+            </div>
+
+            <!-- Compact Meal Rows matching each meal tile's organic accent -->
+            <div class="space-y-1.5 text-[11px] sm:text-xs leading-snug">
+              <div class="truncate">
+                <span class="text-[9px] uppercase tracking-[0.14em] font-semibold text-[#8A6732] dark:text-[#D5B582] mr-1.5">B</span>
+                <span class="font-normal text-stone-700 dark:text-stone-300">${highlightText(bNames.join(', '), state.searchQuery)}</span>
+              </div>
+              <div class="truncate">
+                <span class="text-[9px] uppercase tracking-[0.14em] font-semibold text-[#45634C] dark:text-[#98B89E] mr-1.5">L</span>
+                <span class="font-normal text-stone-700 dark:text-stone-300">${highlightText(lNames.join(', '), state.searchQuery)}</span>
+              </div>
+              <div class="truncate">
+                <span class="text-[9px] uppercase tracking-[0.14em] font-semibold ${
+                  isChicken ? 'text-bronze-600 dark:text-bronze-400' : 'text-[#7A5448] dark:text-[#CCA69A]'
+                } mr-1.5">D</span>
+                <span class="${
+                  isChicken ? 'font-serif text-sm font-semibold text-bronze-700 dark:text-bronze-200' : 'font-normal text-stone-700 dark:text-stone-300'
+                }">${highlightText(dNames.join(', '), state.searchQuery)}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Daily Nutrition Footer -->
+          <div class="mt-2.5 pt-2 border-t ${
+            isChicken ? 'border-[#E9D4BC] dark:border-[#423225]' : 'border-stone-200/80 dark:border-stone-800'
+          } flex items-center justify-between text-[9px] sm:text-[10px]">
+            <span class="font-semibold text-bronze-700 dark:text-bronze-400">~${totals.kcal.toLocaleString()} kcal</span>
+          </div>
+        `;
+
+        // Clicking a full-week tile opens that specific day in the Daily Tiles view
+        card.addEventListener('click', () => {
+          state.selectedJsDay = jsDay;
+          switchView('day');
+        });
+
+        container.appendChild(card);
+      });
+
+      if (matchCount === 0) {
+        container.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+      } else {
+        container.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+      }
+    }
+
+    /**
+     * Switches between 'day' (Daily Tiles) and 'week' (Full Week Grid) tabs.
+     */
+    function switchView(view) {
+      state.activeView = view;
+
+      const tabDay = document.getElementById('tab-day-view');
+      const tabWeek = document.getElementById('tab-week-view');
+      const sectionDay = document.getElementById('section-day-view');
+      const sectionWeek = document.getElementById('section-week-view');
+
+      const activeTabClasses = [
+        'bg-stone-900',
+        'text-linen',
+        'dark:bg-[#ECE8E0]',
+        'dark:text-charcoal',
+        'shadow-sm',
+      ];
+      const inactiveTabClasses = [
+        'text-stone-600',
+        'dark:text-stone-400',
+        'hover:text-stone-900',
+        'dark:hover:text-stone-200',
+      ];
+
+      if (view === 'day') {
+        sectionDay.classList.remove('hidden');
+        sectionDay.classList.add('flex');
+        sectionWeek.classList.add('hidden');
+        sectionWeek.classList.remove('flex');
+        tabDay.classList.add(...activeTabClasses);
+        tabDay.classList.remove(...inactiveTabClasses);
+        tabWeek.classList.remove(...activeTabClasses);
+        tabWeek.classList.add(...inactiveTabClasses);
+        renderDailyView();
+      } else {
+        sectionDay.classList.add('hidden');
+        sectionDay.classList.remove('flex');
+        sectionWeek.classList.remove('hidden');
+        sectionWeek.classList.add('flex');
+        tabWeek.classList.add(...activeTabClasses);
+        tabWeek.classList.remove(...inactiveTabClasses);
+        tabDay.classList.remove(...activeTabClasses);
+        tabDay.classList.add(...inactiveTabClasses);
+        renderFullWeekGrid();
+      }
+    }
+
+    /**
+     * Navigates forward or backward by 1 day in the Daily Tiles view.
+     */
+    function stepDay(delta) {
+      state.selectedJsDay = (state.selectedJsDay + delta + 7) % 7;
+      renderDailyView();
+    }
+
+    /**
+     * Displays a clean toast notification at the bottom of the viewport.
+     */
+    function showToast(message) {
+      const toast = document.getElementById('toast-banner');
+      const textEl = document.getElementById('toast-message');
+      textEl.textContent = message;
+
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (state.toastTimeout) clearTimeout(state.toastTimeout);
+      state.toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    /**
+     * Copies the currently selected day's mess menu and nutrition totals to the clipboard
+     * using document.execCommand('copy') for reliable iFrame support.
+     */
+    function copySelectedDayMenu() {
+      const dayData = MENU_BY_JS_DAY[state.selectedJsDay];
+      const totals = getDailyTotals(dayData);
+      const bText = dayData.breakfast.items.map((i) => `${i.name} (${i.note})`).join(', ');
+      const lText = dayData.lunch.items.map((i) => `${i.name} (${i.note})`).join(', ') + ' + Steamed Rice (300–400g)';
+      const dText = dayData.dinner.items.map((i) => `${i.name} (${i.note})`).join(', ') + ' + Steamed Rice (300–400g)';
+      const chickenTag = dayData.isChickenDay ? ' [Chicken Day]' : '';
+
+      const shareText = [
+        `Ghani Kashmiri Hostel — ${dayData.name} Menu${chickenTag}`,
+        `Breakfast (${dayData.breakfast.kcal} kcal): ${bText}`,
+        `Lunch (${dayData.lunch.kcal} kcal): ${lText}`,
+        `Dinner (${dayData.dinner.kcal} kcal): ${dText}`,
+        `Daily Total: ~${totals.kcal} kcal | ${totals.p}g P · ${totals.c}g C · ${totals.f}g F`,
+      ].join('\n');
+
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = shareText;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`${dayData.name}'s menu copied!`);
+      } catch (err) {
+        showToast('Could not copy menu automatically.');
+      }
+    }
+
+    /**
+     * Initializes theme, defaulting to calm Warm Alabaster light mode
+     * unless the user explicitly selected Matte Charcoal dark mode.
+     */
+    function initTheme() {
+      try {
+        const savedTheme = localStorage.getItem('hostel-menu-minimal-theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (err) {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    /**
+     * Toggles dark mode class and persists preference.
+     */
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('hostel-menu-minimal-theme', isDark ? 'dark' : 'light');
+      } catch (err) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    /**
+     * Adds touch swipe gestures (left/right) on the meal tiles area for easy mobile day switching.
+     */
+    function attachSwipeGestures() {
+      const swipeArea = document.getElementById('meal-tiles-container');
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      swipeArea.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.changedTouches.length > 0) {
+            touchStartX = e.changedTouches[0].clientX;
+            touchStartY = e.changedTouches[0].clientY;
+          }
+        },
+        { passive: true }
+      );
+
+      swipeArea.addEventListener(
+        'touchend',
+        (e) => {
+          if (e.changedTouches.length > 0) {
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+              stepDay(dx < 0 ? 1 : -1);
+            }
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    /**
+     * Bootstraps the application on DOMContentLoaded.
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        initTheme();
+        updateLiveDateHeader();
+        renderDailyView();
+        attachSwipeGestures();
+
+        // Bind UI controls
+        document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+        document.getElementById('tab-day-view').addEventListener('click', () => switchView('day'));
+        document.getElementById('tab-week-view').addEventListener('click', () => switchView('week'));
+        document.getElementById('btn-prev-day').addEventListener('click', () => stepDay(-1));
+        document.getElementById('btn-next-day').addEventListener('click', () => stepDay(1));
+        document.getElementById('btn-prev-day-mobile').addEventListener('click', () => stepDay(-1));
+        document.getElementById('btn-next-day-mobile').addEventListener('click', () => stepDay(1));
+        document.getElementById('btn-copy-menu').addEventListener('click', copySelectedDayMenu);
+
+        document.getElementById('btn-jump-today').addEventListener('click', () => {
+          state.selectedJsDay = state.todayJsDay;
+          switchView('day');
+        });
+
+        document.getElementById('btn-view-tomorrow').addEventListener('click', () => {
+          stepDay(1);
+        });
+
+        // Search input & quick filter chips in Full Week view
+        const searchInput = document.getElementById('dish-search-input');
+        const clearSearchBtn = document.getElementById('btn-clear-search');
+
+        const applySearch = (val) => {
+          state.searchQuery = val;
+          searchInput.value = val;
+          clearSearchBtn.classList.toggle('hidden', !val.trim());
+          renderFullWeekGrid();
+        };
+
+        searchInput.addEventListener('input', (e) => applySearch(e.target.value));
+        clearSearchBtn.addEventListener('click', () => {
+          applySearch('');
+          searchInput.focus();
+        });
+
+        document.querySelectorAll('.quick-filter-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const term = chip.getAttribute('data-quick-filter') || '';
+            if (state.searchQuery.toLowerCase() === term.toLowerCase()) {
+              applySearch('');
+            } else {
+              applySearch(term);
+            }
+          });
+        });
+
+        // Keyboard arrow navigation & Escape to unflip tiles when not typing in search input
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            document.querySelectorAll('.meal-flip-card').forEach((card) => {
+              card.setAttribute('aria-pressed', 'false');
+              const inner = card.querySelector('.flip-inner');
+              if (inner) {
+                inner.dataset.flipped = 'false';
+                inner.style.transform = 'rotateY(0deg)';
+              }
+              card.querySelector('.flip-front')?.classList.remove('pointer-events-none');
+              card.querySelector('.flip-back')?.classList.add('pointer-events-none');
+            });
+            return;
+          }
+          if (state.activeView !== 'day') return;
+          if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+          if (e.key === 'ArrowLeft') stepDay(-1);
+          if (e.key === 'ArrowRight') stepDay(1);
+        });
+
+        // Refresh live meal highlight automatically every minute
+        setInterval(() => {
+          const freshDay = new Date().getDay();
+          if (freshDay !== state.todayJsDay) {
+            state.todayJsDay = freshDay;
+            state.selectedJsDay = freshDay;
+            updateLiveDateHeader();
+          }
+          if (state.activeView === 'day') {
+            renderDailyView();
+          }
+        }, 60000);
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
